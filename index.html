@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sekali Lagi: Film Interaktif Kecanduan Judi Online</title>
+<meta name="description" content="Website output film interaktif Sekali Lagi tentang kecanduan judi online. 4 decision point, 9 pilihan, 9 ending.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#atas" id="brandLink">SEKALI LAGI</a>
+  <nav class="topnav" aria-label="Navigasi utama">
+    <button type="button" class="navbtn" id="navMulai">Mulai Film</button>
+    <a class="navbtn" href="#daftar-ending">Daftar Ending</a>
+    <button type="button" class="navbtn" id="navCara">Cara Bermain</button>
+    <span class="ending-count" id="endingCount" aria-live="polite">Ending ditonton: 0 dari 9</span>
+  </nav>
+</header>
+
+<main id="atas">
+  <!-- ===================== HALAMAN DEPAN ===================== -->
+  <div id="homeView">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-kicker">Film interaktif tentang kecanduan judi online</p>
+        <h1>SEKALI&nbsp;LAGI</h1>
+        <p class="hero-quote">“Jangan pertaruhkan masa depanmu demi kemenangan yang tidak pasti.”</p>
+        <p class="hero-desc">
+          Arga adalah mahasiswa yang hidupnya berjalan baik, sampai ajakan Dimas membawanya pada
+          keputusan kecil yang mengubah banyak hal. Di setiap decision point, penonton memilih apa
+          yang dilakukan Arga, lalu menonton akibatnya sampai ending.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-big" id="btnMulaiHero">Mulai Film Interaktif</button>
+          <button type="button" class="btn btn-ghost btn-big" id="btnCaraHero">Cara Bermain</button>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>4</strong> decision point</li>
+          <li><strong>9</strong> pilihan</li>
+          <li><strong>9</strong> ending</li>
+        </ul>
+      </div>
+      <div class="hero-side" aria-label="Karakter dalam film">
+        <h2>Karakter</h2>
+        <ul class="cast">
+          <li><span class="cast-name">Arga</span><span>Mahasiswa yang dihadapkan pada pilihan</span></li>
+          <li><span class="cast-name">Rafi</span><span>Sahabat Arga</span></li>
+          <li><span class="cast-name">Dimas</span><span>Yang mengajak Arga bermain judi online</span></li>
+          <li><span class="cast-name">Ayah Arga</span><span>Keluarga yang selalu memperhatikannya</span></li>
+        </ul>
+        <p class="hero-note">Tonton alurnya: Opening di kampus, ajakan Dimas, lalu empat keputusan Arga.</p>
+      </div>
+    </section>
+
+    <section class="section" id="daftar-ending">
+      <div class="section-head">
+        <h2>Daftar Ending</h2>
+        <p>Sesuai pemetaan tombol dan scene di naskah. Tonton dari decision point mana pun, lalu kumpulkan kesembilan ending.</p>
+      </div>
+      <ol class="ending-grid" id="endingGrid"></ol>
+    </section>
+
+    <section class="section moral">
+      <h2>Pesan Moral</h2>
+      <blockquote>
+        “Berani mencoba bukan berarti harus mengikuti semua hal. Terkadang, keberanian terbesar adalah
+        berani mengatakan tidak dan berhenti ketika menyadari bahwa kita berada di jalan yang salah.”
+      </blockquote>
+    </section>
+  </div>
+
+  <!-- ===================== PEMUTAR FILM ===================== -->
+  <div id="playerView" hidden>
+    <div class="player-head">
+      <button type="button" class="btn btn-ghost" id="btnKeMenu">← Menu Utama</button>
+      <span class="player-progress" id="playerProgress"></span>
+    </div>
+    <ol class="trail" id="trail" aria-label="Riwayat pilihan"></ol>
+
+    <section class="stage" aria-labelledby="sceneTitle">
+      <p class="scene-babak" id="sceneBabak"></p>
+      <h2 class="scene-title" id="sceneTitle" tabindex="-1"></h2>
+      <p class="scene-meta" id="sceneMeta"></p>
+
+      <div class="video-wrap">
+        <video id="videoPlayer" controls playsinline preload="metadata" width="720" height="1280">
+          <source id="videoSource" src="" type="video/mp4">
+          Browser Anda tidak mendukung pemutar video.
+        </video>
+        <div class="video-missing" id="videoMissing" hidden>
+          <h3>Video scene ini belum ditambahkan</h3>
+          <p id="videoMissingPath"></p>
+          <p>Letakkan file video dengan nama tersebut di folder <code>videos/</code>, muat file dari perangkat, atau lewati video ini untuk melanjutkan alur. Petunjuk lengkap ada di <code>videos/README.md</code>.</p>
+          <div class="missing-actions">
+            <label class="btn btn-primary" for="videoFileInput">Muat Video dari Perangkat</label>
+            <button type="button" class="btn btn-ghost" id="btnLewatiDariPesan">Lewati Video Ini</button>
+          </div>
+          <input type="file" id="videoFileInput" accept="video/*" hidden>
+        </div>
+      </div>
+
+      <div class="player-actions">
+        <button type="button" class="btn btn-ghost" id="btnKembaliPilihan" hidden>Kembali ke Pilihan</button>
+        <button type="button" class="btn btn-primary" id="btnLewati">Lewati Video</button>
+      </div>
+
+      <details class="scene-text">
+        <summary>Teks dan dialog kunci scene ini</summary>
+        <ul id="sceneLines"></ul>
+      </details>
+
+      <!-- Panel Decision -->
+      <section class="decision-panel" id="decisionPanel" hidden aria-labelledby="decisionTitle">
+        <p class="panel-kicker" id="decisionKicker"></p>
+        <h3 id="decisionTitle"></h3>
+        <p class="decision-narator" id="decisionNarator"></p>
+        <div class="choices" id="choiceList"></div>
+        <p class="decision-hint">Penonton boleh menekan tombol pilihan, atau tombol angka 1, 2, dan 3 pada keyboard.</p>
+      </section>
+
+      <!-- Panel Ending -->
+      <section class="ending-panel" id="endingPanel" hidden aria-labelledby="endingTitle">
+        <p class="panel-kicker" id="endingKicker"></p>
+        <h3 id="endingTitle"></h3>
+        <p class="ending-narator" id="endingNarator"></p>
+        <blockquote class="ending-quote" id="endingQuote"></blockquote>
+        <div class="ending-actions" id="endingActions"></div>
+      </section>
+
+      <!-- Panel Penutup -->
+      <section class="ending-panel" id="closingPanel" hidden aria-labelledby="closingTitle">
+        <p class="panel-kicker">Babak 6 · Penutup Film</p>
+        <h3 id="closingTitle">SELESAI</h3>
+        <p class="ending-narator">
+          Judi online bukan jalan pintas untuk mendapatkan uang. Satu keputusan kecil dapat membawa
+          konsekuensi yang panjang. Setiap orang memiliki pilihan, dan perubahan selalu dimulai dari
+          keputusan diri sendiri.
+        </p>
+        <blockquote class="ending-quote">“Jangan pertaruhkan masa depanmu demi kemenangan yang tidak pasti.”</blockquote>
+        <div class="ending-actions">
+          <button type="button" class="btn btn-primary" id="btnMainLagi">Putar Ulang dari Opening</button>
+          <button type="button" class="btn btn-ghost" id="btnKeDaftarEnding">Lihat Daftar Ending</button>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p><strong>SEKALI LAGI</strong> · Film interaktif tentang kecanduan judi online · 4 decision point, 9 pilihan, 9 ending</p>
+  <p class="footer-moral">Meminta bantuan bukan tanda kelemahan. Berhenti adalah bentuk keberanian.</p>
+</footer>
+
+<dialog id="caraDialog" aria-labelledby="caraTitle">
+  <h2 id="caraTitle">Cara Bermain</h2>
+  <ol class="cara-list">
+    <li>Tekan <strong>Mulai Film Interaktif</strong>. Film dibuka dengan Scene 01 sampai Scene 03 di kampus.</li>
+    <li>Tonton scene, atau tekan <strong>Lewati Video</strong> bila video sudah selesai atau belum dimuat.</li>
+    <li>Pada setiap <strong>decision point</strong>, penonton memilih tombol A, B, atau C. Pilihan langsung memutar scene akibatnya.</li>
+    <li>Setelah ending, penonton bisa kembali ke decision yang sama untuk mencoba pilihan lain, lanjut ke decision berikutnya, atau membuka daftar ending untuk mengejar sembilan ending.</li>
+    <li>Setelah Decision 4, film ditutup dengan Babak 6 dan pesan moral.</li>
+  </ol>
+  <form method="dialog">
+    <button type="submit" class="btn btn-primary">Mengerti</button>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

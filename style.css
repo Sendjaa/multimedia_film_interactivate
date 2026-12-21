@@ -1,0 +1,205 @@
+/* Sekali Lagi: ruang putar film yang gelap dan hangat.
+   Alasan warna: latar cokelat hampir hitam seperti kamar kos malam di naskah,
+   teks krem mudah dibaca, satu aksen jingga ambar meniru cahaya layar ponsel Arga.
+   Alasan font: serif untuk judul film seperti poster, sans untuk dialog dan tombol. */
+:root {
+  --bg: #171310;
+  --panel: #241d17;
+  --panel-2: #2e251c;
+  --paper: #f3ead9;
+  --muted: #cfc0a7;
+  --accent: #e07a3f;
+  --accent-dark: #8f4517;
+  --line: #4a3a2b;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--sans);
+  line-height: 1.55;
+}
+a, button, summary, label.btn { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+code { background: #000; padding: 1px 6px; border-radius: 4px; color: var(--paper); }
+
+/* Header */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--line);
+  background: #120e0b; position: sticky; top: 0; z-index: 10;
+}
+.brand { font-family: var(--serif); font-size: 20px; letter-spacing: 2px; color: var(--paper); text-decoration: none; font-weight: bold; }
+.topnav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.navbtn {
+  background: none; border: 1px solid transparent; color: var(--muted);
+  font: inherit; font-size: 15px; padding: 10px 14px; border-radius: 8px; text-decoration: none; min-height: 44px;
+}
+.navbtn:hover { color: var(--paper); border-color: var(--line); }
+.ending-count { color: var(--accent); font-size: 14px; padding-left: 8px; }
+
+/* Tombol umum: target sentuh besar untuk operator dan penonton */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-size: 16px; font-weight: 600; min-height: 48px;
+  padding: 12px 22px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--paper); text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent-dark); border-color: var(--accent); }
+.btn-primary:hover { background: #a8541e; }
+.btn-ghost { background: transparent; }
+.btn-big { min-height: 56px; padding: 14px 28px; font-size: 18px; }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 32px; max-width: 1120px; margin: 0 auto; padding: 48px 20px 32px;
+}
+.hero-kicker { color: var(--accent); margin: 0 0 8px; font-size: 16px; }
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(44px, 8vw, 84px); line-height: 1;
+  margin: 0 0 14px; letter-spacing: 3px;
+}
+.hero-quote { font-family: var(--serif); font-size: clamp(20px, 3vw, 26px); font-style: italic; color: var(--muted); margin: 0 0 18px; }
+.hero-desc { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); color: var(--muted); }
+.hero-facts strong { color: var(--paper); font-size: 22px; margin-right: 6px; }
+.hero-side { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; align-self: start; }
+.hero-side h2 { margin: 0 0 12px; font-family: var(--serif); font-size: 22px; }
+.cast { list-style: none; margin: 0 0 14px; padding: 0; }
+.cast li { display: flex; flex-direction: column; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cast-name { font-weight: 700; color: var(--paper); }
+.cast li span:last-child { color: var(--muted); font-size: 15px; }
+.hero-note { color: var(--muted); font-size: 15px; margin: 0; }
+
+/* Bagian halaman depan */
+.section { max-width: 1120px; margin: 0 auto; padding: 28px 20px 40px; }
+.section-head h2, .moral h2 { font-family: var(--serif); font-size: 32px; margin: 0 0 8px; }
+.section-head p { color: var(--muted); margin: 0 0 20px; max-width: 720px; }
+.ending-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.ending-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.ending-card.unlocked { border-color: var(--accent); }
+.ending-card .ec-kicker { color: var(--accent); font-size: 14px; margin: 0; }
+.ending-card h3 { font-family: var(--serif); margin: 0; font-size: 22px; }
+.ending-card .ec-quote { color: var(--muted); font-size: 15px; margin: 0; flex: 1; }
+.ending-card .ec-status { font-size: 14px; color: var(--muted); margin: 0; }
+.ending-card.unlocked .ec-status { color: var(--accent); }
+.moral blockquote {
+  font-family: var(--serif); font-size: clamp(19px, 2.6vw, 25px); font-style: italic;
+  margin: 0; padding: 20px 22px; border-left: 4px solid var(--accent); background: var(--panel); border-radius: 0 12px 12px 0;
+}
+
+/* Pemutar: khusus video potret 9:16, kolom sempit selebar layar handphone.
+   Alasan: penonton utama memakai handphone, jadi video memenuhi lebar layar
+   tanpa membuat tombol jauh di bawah, dan tetap masuk akal di desktop. */
+#playerView { max-width: 600px; margin: 0 auto; padding: 12px 12px 40px; }
+.player-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.player-progress { color: var(--muted); font-size: 15px; }
+.trail { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; }
+.trail li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 14px; color: var(--muted); }
+.trail li strong { color: var(--accent); }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(14px, 3vw, 24px); }
+.scene-babak { color: var(--accent); margin: 0 0 6px; }
+.scene-title { font-family: var(--serif); font-size: clamp(26px, 5vw, 38px); margin: 0 0 6px; }
+.scene-meta { color: var(--muted); margin: 0 0 18px; }
+.chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 2px 4px 2px 0; font-size: 14px; }
+.video-wrap {
+  position: relative; background: #000; border-radius: 12px; overflow: hidden;
+  width: min(100%, 450px);
+  width: min(100%, calc(80vh * 9 / 16));
+  width: min(100%, calc(80dvh * 9 / 16));
+  margin-inline: auto;
+}
+video {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+  object-fit: contain; background: #000;
+  max-height: 80vh; max-height: 80dvh;
+}
+video:fullscreen { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.video-missing { padding: 22px; }
+.video-missing h3 { margin: 0 0 8px; font-size: 20px; }
+.video-missing p { color: var(--muted); margin: 0 0 12px; }
+.missing-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.player-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin: 16px 0 6px; }
+.scene-text { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.scene-text summary { font-weight: 600; padding: 6px 0; }
+.scene-text ul { margin: 10px 0 4px; padding-left: 20px; color: var(--muted); }
+.scene-text li { margin-bottom: 8px; }
+
+/* Panel decision dan ending: muncul setelah video, fokus layar berpindah ke pilihan penonton */
+.decision-panel, .ending-panel { margin-top: 24px; border-top: 2px solid var(--accent); padding-top: 22px; }
+.panel-kicker { color: var(--accent); margin: 0 0 6px; }
+.decision-panel h3, .ending-panel h3 { font-family: var(--serif); font-size: clamp(24px, 4vw, 32px); margin: 0 0 10px; }
+.decision-narator, .ending-narator { color: var(--muted); max-width: 700px; margin: 0 0 20px; }
+.choices { display: grid; gap: 12px; }
+.choice-btn {
+  display: flex; align-items: center; gap: 16px; text-align: left; width: 100%;
+  min-height: 72px; padding: 16px 20px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--panel-2); color: var(--paper);
+  font: inherit; font-size: 18px; font-weight: 600;
+}
+.choice-btn:hover { border-color: var(--accent); background: #3a2c1e; }
+.choice-key {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-dark); border: 1px solid var(--accent);
+  font-family: var(--serif); font-size: 22px;
+}
+.decision-hint { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+.ending-quote {
+  font-family: var(--serif); font-style: italic; font-size: clamp(19px, 3vw, 24px);
+  margin: 0 0 20px; padding: 18px 20px; background: #120e0b; border-radius: 10px; border-left: 4px solid var(--accent);
+}
+.ending-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Footer dan dialog */
+.footer { border-top: 1px solid var(--line); padding: 24px 20px 36px; text-align: center; color: var(--muted); }
+.footer p { margin: 4px 0; }
+.footer-moral { font-family: var(--serif); font-style: italic; color: var(--paper); }
+dialog {
+  background: var(--panel); color: var(--paper); border: 1px solid var(--accent);
+  border-radius: 14px; max-width: 560px; width: calc(100% - 40px); padding: 26px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+dialog h2 { font-family: var(--serif); margin-top: 0; }
+.cara-list { color: var(--muted); padding-left: 22px; }
+.cara-list li { margin-bottom: 10px; }
+.cara-list strong { color: var(--paper); }
+
+@media (min-width: 900px) {
+  #playerView { max-width: 700px; }
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 32px; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .topbar { justify-content: space-between; padding: 8px 12px; gap: 6px; }
+  .brand { font-size: 17px; }
+  .topnav { gap: 2px; justify-content: flex-end; }
+  .navbtn { padding: 8px; font-size: 14px; min-height: 40px; }
+  .ending-count { padding-left: 4px; font-size: 13px; }
+  .player-actions .btn { flex: 1 1 100%; }
+  .ending-actions .btn { flex: 1 1 100%; }
+  /* Di handphone: panel film rapat ke tepi layar dan tombol Lewati selalu
+     terjangkau jempol di bawah saat penonton membaca teks scene. */
+  .stage { padding: 14px 12px; border-radius: 12px; }
+  .scene-title { font-size: 26px; }
+  .scene-meta { margin-bottom: 12px; }
+  .player-actions {
+    position: sticky; bottom: 8px; z-index: 4;
+    background: var(--panel); padding: 10px 0 2px; margin-bottom: 0;
+  }
+  .choice-btn { min-height: 76px; font-size: 17px; padding: 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+  .btn:active { transform: none; }
+}
