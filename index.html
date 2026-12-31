@@ -111,15 +111,6 @@
         <ul id="sceneLines"></ul>
       </details>
 
-      <!-- Panel Decision -->
-      <section class="decision-panel" id="decisionPanel" hidden aria-labelledby="decisionTitle">
-        <p class="panel-kicker" id="decisionKicker"></p>
-        <h3 id="decisionTitle"></h3>
-        <p class="decision-narator" id="decisionNarator"></p>
-        <div class="choices" id="choiceList"></div>
-        <p class="decision-hint">Penonton boleh menekan tombol pilihan, atau tombol angka 1, 2, dan 3 pada keyboard.</p>
-      </section>
-
       <!-- Panel Ending -->
       <section class="ending-panel" id="endingPanel" hidden aria-labelledby="endingTitle">
         <p class="panel-kicker" id="endingKicker"></p>
@@ -148,6 +139,14 @@
   </div>
 </main>
 
+<dialog class="decision-panel" id="decisionPanel" aria-labelledby="decisionTitle" aria-describedby="decisionNarator">
+  <p class="panel-kicker" id="decisionKicker"></p>
+  <h2 id="decisionTitle"></h2>
+  <p class="decision-narator" id="decisionNarator"></p>
+  <div class="choices" id="choiceList"></div>
+  <button type="button" class="btn btn-ghost" id="btnMenuDecision">Menu Utama</button>
+</dialog>
+
 <footer class="footer">
   <p><strong>SEKALI LAGI</strong> · Film interaktif tentang kecanduan judi online · 4 decision point, 9 pilihan, 9 ending</p>
   <p class="footer-moral">Meminta bantuan bukan tanda kelemahan. Berhenti adalah bentuk keberanian.</p>
@@ -156,9 +155,9 @@
 <dialog id="caraDialog" aria-labelledby="caraTitle">
   <h2 id="caraTitle">Cara Bermain</h2>
   <ol class="cara-list">
-    <li>Tekan <strong>Mulai Film Interaktif</strong>. Film dibuka dengan Scene 01 sampai Scene 03 di kampus.</li>
+    <li>Tekan <strong>Mulai Film Interaktif</strong>. Setelah Scene 01 selesai, Decision 1 langsung muncul.</li>
     <li>Tonton scene, atau tekan <strong>Lewati Video</strong> bila video sudah selesai atau belum dimuat.</li>
-    <li>Pada setiap <strong>decision point</strong>, penonton memilih tombol A, B, atau C. Pilihan langsung memutar scene akibatnya.</li>
+    <li>Pilih tombol A, B, atau C yang tampil di tengah layar. Di keyboard, gunakan tombol 1, 2, atau 3. Pilihan langsung memutar scene akibatnya.</li>
     <li>Setelah ending, penonton bisa kembali ke decision yang sama untuk mencoba pilihan lain, lanjut ke decision berikutnya, atau membuka daftar ending untuk mengejar sembilan ending.</li>
     <li>Setelah Decision 4, film ditutup dengan Babak 6 dan pesan moral.</li>
   </ol>
