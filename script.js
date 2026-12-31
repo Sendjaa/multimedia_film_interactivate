@@ -18,7 +18,7 @@ const STORAGE_KEY = "sekali-lagi-ending-ditonton";
 const SCENES = {
   scene01: {
     babak: "Babak 1 · Awal Mula", judul: "Scene 01 · Opening", lokasi: "Kampus",
-    karakter: ["Arga", "Narator"], file: "scene-01-opening.mp4", next: { type: "scene", id: "scene02" },
+    karakter: ["Arga", "Narator"], file: "scene-01-opening.mp4", next: { type: "decision", id: "D1" },
     teks: [
       "Narator: Setiap orang memiliki cerita tentang perjalanan hidupnya. Begitu juga dengan Arga, seorang mahasiswa yang menjalani kehidupan perkuliahan seperti kebanyakan mahasiswa lainnya.",
       "Narator: Awalnya, hidup Arga berjalan dengan baik. Ia memiliki sahabat yang selalu mendukungnya, kehidupan kampus yang menyenangkan, dan keluarga yang selalu memperhatikannya.",
@@ -248,8 +248,8 @@ const SCENES = {
 const DECISIONS = {
   D1: {
     nomor: 1, babak: "Babak 2", judul: "Apa yang dipilih Arga?", kicker: "Decision 1 · Apa yang dipilih Arga?",
-    narator: "Di hadapan Arga terdapat sebuah pilihan. Ia bisa mengikuti ajakan Dimas demi mendapatkan uang dengan cepat, atau menolak dan tetap fokus pada kehidupannya.",
-    scenePemantik: "scene03", sceneMulai: "scene01",
+    narator: "Dimas mengajak Arga mencoba judi online dan bilang ia bisa dapat uang dengan cepat.",
+    scenePemantik: "scene01", sceneMulai: "scene01",
     pilihan: [
       { key: "A", label: "Menerima ajakan Dimas.", scene: "scene04a" },
       { key: "B", label: "Menolak ajakan Dimas.", scene: "scene04b" }
@@ -354,12 +354,15 @@ function showPlayer() {
   window.scrollTo({ top: 0, behavior: "auto" });
 }
 function showHome(scrollToEnding) {
+  const dariDecision = els.decision.open;
   video.pause();
+  sembunyikanPanel();
   els.player.hidden = true;
   els.home.hidden = false;
   renderGallery();
   if (scrollToEnding) $("daftar-ending").scrollIntoView();
   else window.scrollTo({ top: 0 });
+  if (dariDecision) $("btnMulaiHero").focus({ preventScroll: true });
 }
 function tambahTrail(teks, sorot) {
   trailItems.push({ teks, sorot: !!sorot });
@@ -368,7 +371,7 @@ function tambahTrail(teks, sorot) {
     .join("");
 }
 function sembunyikanPanel() {
-  els.decision.hidden = true;
+  els.decision.close();
   els.ending.hidden = true;
   els.closing.hidden = true;
 }
@@ -425,6 +428,7 @@ function mulaiDariDecision(decisionId) {
 
 /* Lanjut otomatis: judul dipakai bersama oleh tombol Lewati dan event ended */
 function lanjutScene() {
+  if (state.mode !== "scene") return;
   const s = SCENES[state.sceneId];
   if (!s) return;
   if (s.ending !== undefined) { tampilkanEnding(s.ending); return; }
@@ -438,21 +442,17 @@ function lanjutScene() {
 
 function tampilkanDecision(decisionId, scenePemantikId) {
   const d = DECISIONS[decisionId];
-  state.mode = "decision";
-  state.decisionId = decisionId;
+  if (scenePemantikId && scenePemantikId !== state.sceneId) muatScene(scenePemantikId, false);
   video.pause();
   sembunyikanPanel();
-  els.decision.hidden = false;
-  $("decisionKicker").textContent = d.kicker;
+  state.mode = "decision";
+  state.decisionId = decisionId;
+  els.missing.hidden = true;
+  els.btnLewati.hidden = true;
+  els.btnKembali.hidden = true;
+  $("decisionKicker").textContent = "Decision " + d.nomor;
   $("decisionTitle").textContent = d.judul;
   $("decisionNarator").textContent = d.narator;
-  els.btnLewati.hidden = true;
-  els.btnKembali.hidden = true;
-  if (scenePemantikId && scenePemantikId !== state.sceneId) muatScene(scenePemantikId, false);
-  state.mode = "decision";
-  els.decision.hidden = false;
-  els.btnLewati.hidden = true;
-  els.btnKembali.hidden = true;
 
   const list = $("choiceList");
   list.innerHTML = "";
@@ -464,8 +464,7 @@ function tampilkanDecision(decisionId, scenePemantikId) {
     b.addEventListener("click", () => pilihKeputusan(decisionId, p));
     list.appendChild(b);
   });
-  const tombolPertama = list.querySelector("button");
-  if (tombolPertama) tombolPertama.focus({ preventScroll: false });
+  els.decision.showModal();
 }
 
 function pilihKeputusan(decisionId, pilihan) {
@@ -566,7 +565,7 @@ function renderGallery() {
 }
 
 /* ---------- Event ---------- */
-video.addEventListener("ended", () => { if (state.mode === "scene") lanjutScene(); });
+video.addEventListener("ended", lanjutScene);
 videoSource.addEventListener("error", () => {
   if (state.mode === "scene") els.missing.hidden = false;
 });
@@ -591,12 +590,20 @@ $("videoFileInput").addEventListener("change", (ev) => {
   muatScene(state.sceneId, true);
 });
 document.addEventListener("keydown", (ev) => {
-  if (state.mode !== "decision" || els.decision.hidden) return;
+  if (!els.decision.open) return;
   const d = DECISIONS[state.decisionId];
   const idx = ["1", "2", "3"].indexOf(ev.key);
-  if (idx >= 0 && d.pilihan[idx]) pilihKeputusan(state.decisionId, d.pilihan[idx]);
+  if (idx >= 0 && d.pilihan[idx]) {
+    ev.preventDefault();
+    pilihKeputusan(state.decisionId, d.pilihan[idx]);
+  }
 });
 
+els.decision.addEventListener("cancel", (ev) => {
+  ev.preventDefault();
+  showHome(false);
+});
+$("btnMenuDecision").addEventListener("click", () => showHome(false));
 $("btnMulaiHero").addEventListener("click", mulaiFilm);
 $("navMulai").addEventListener("click", mulaiFilm);
 $("btnKeMenu").addEventListener("click", () => showHome(false));

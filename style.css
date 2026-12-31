@@ -134,10 +134,10 @@ video:fullscreen { width: 100%; height: 100%; object-fit: contain; background: #
 .scene-text ul { margin: 10px 0 4px; padding-left: 20px; color: var(--muted); }
 .scene-text li { margin-bottom: 8px; }
 
-/* Panel decision dan ending: muncul setelah video, fokus layar berpindah ke pilihan penonton */
-.decision-panel, .ending-panel { margin-top: 24px; border-top: 2px solid var(--accent); padding-top: 22px; }
+/* Panel ending tetap mengikuti alur halaman di bawah video. */
+.ending-panel { margin-top: 24px; border-top: 2px solid var(--accent); padding-top: 22px; }
 .panel-kicker { color: var(--accent); margin: 0 0 6px; }
-.decision-panel h3, .ending-panel h3 { font-family: var(--serif); font-size: clamp(24px, 4vw, 32px); margin: 0 0 10px; }
+.decision-panel h2, .ending-panel h3 { font-family: var(--serif); font-size: clamp(24px, 4vw, 32px); margin: 0 0 10px; }
 .decision-narator, .ending-narator { color: var(--muted); max-width: 700px; margin: 0 0 20px; }
 .choices { display: grid; gap: 12px; }
 .choice-btn {
@@ -153,7 +153,6 @@ video:fullscreen { width: 100%; height: 100%; object-fit: contain; background: #
   background: var(--accent-dark); border: 1px solid var(--accent);
   font-family: var(--serif); font-size: 22px;
 }
-.decision-hint { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
 .ending-quote {
   font-family: var(--serif); font-style: italic; font-size: clamp(19px, 3vw, 24px);
   margin: 0 0 20px; padding: 18px 20px; background: #120e0b; border-radius: 10px; border-left: 4px solid var(--accent);
@@ -169,6 +168,24 @@ dialog {
   border-radius: 14px; max-width: 560px; width: calc(100% - 40px); padding: 26px;
 }
 dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+.decision-panel {
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: clamp(10px, 3vw, 22px);
+  border: 0;
+  background: #000;
+}
+.decision-panel[open] { animation: decision-fade 200ms 350ms both; }
+.decision-panel::backdrop { background: #000; animation: decision-fade 350ms both; }
+.decision-panel .choice-btn { min-height: 56px; padding: 8px 12px; gap: 12px; }
+.decision-panel .choice-key { width: 36px; height: 36px; }
+#btnMenuDecision { margin-top: 14px; }
+@keyframes decision-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 dialog h2 { font-family: var(--serif); margin-top: 0; }
 .cara-list { color: var(--muted); padding-left: 22px; }
 .cara-list li { margin-bottom: 10px; }
@@ -176,6 +193,10 @@ dialog h2 { font-family: var(--serif); margin-top: 0; }
 
 @media (min-width: 900px) {
   #playerView { max-width: 700px; }
+}
+@media (max-height: 440px) and (min-width: 480px) {
+  .decision-panel { width: min(720px, calc(100% - 24px)); }
+  .decision-panel .choices { grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); }
 }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding-top: 32px; }
